@@ -1,9 +1,7 @@
 import { toDataURL } from 'qrcode'
 
 export const generateQRCodeUrl = async (certificateURL: string) => {
-  try {
-    new URL(certificateURL)
-  } catch {
+  if (!URL.canParse(certificateURL)) {
     throw new Error('La URL del certificado no es válida.')
   }
 

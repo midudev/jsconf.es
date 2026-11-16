@@ -54,12 +54,6 @@ const COMPANY_OVERRIDES: Record<string, { container?: string; image?: string }> 
   },
 }
 
-function getContainerClasses(companyName: string, tierIcon: string) {
-  const tierStyle = TIER_STYLES[tierIcon] || TIER_STYLES.star
-  const override = COMPANY_OVERRIDES[companyName]
-  return override?.container || tierStyle.container
-}
-
 function getImageClasses(companyName: string, tierIcon: string) {
   const override = COMPANY_OVERRIDES[companyName]
   if (override?.image && override.image.includes('max-w')) {

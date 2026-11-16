@@ -1,12 +1,4 @@
 ---
-import Firebase from '@/icons/FirebaseLogo.svg'
-import IA from '@/icons/IALogo.svg'
-import NodeJS from '@/icons/NodeJSLogo.svg'
-import Optimization from '@/icons/OptimizationLogo.svg'
-import Testing from '@/icons/TestingLogo.svg'
-import JavaScript from '@/icons/JavaScript.svg'
-import TypeScript from '@/icons/TypeScript.svg'
-
 const { tag } = Astro.props
 
 export type TypeTag = {
@@ -18,36 +10,6 @@ export interface Props {
   tag: TypeTag
 }
 
-export const TAGS = {
-  FIREBASE: {
-    name: 'Firebase',
-    icon: Firebase,
-  },
-  IA: {
-    name: 'Inteligencia Aritificial',
-    icon: IA,
-  },
-  NODEJS: {
-    name: 'NodeJS',
-    icon: NodeJS,
-  },
-  OPTIMIZATION: {
-    name: 'Optimización',
-    icon: Optimization,
-  },
-  TESTING_AVANZADO: {
-    name: 'Testing Avanzado',
-    icon: Testing,
-  },
-  JAVASCRIPT: {
-    name: 'JavaScript',
-    icon: JavaScript,
-  },
-  TYPESCRIPT: {
-    name: 'TypeScript',
-    icon: TypeScript,
-  },
-}
 ---
 
 <span class="bg-zinc-900 flex flex-row items-center justify-between gap-x-2 px-[14px] py-2"

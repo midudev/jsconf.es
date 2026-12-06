@@ -7,8 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "npx eslint .",
-    "format": "prettier -w --cache --plugin prettier-plugin-astro ."
+    "lint": "oxlint",
+    "format": "bun fmt"
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",
@@ -32,14 +32,8 @@
     "tailwindcss": "4.3.5"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
     "@tailwindcss/typography": "0.5.20",
-    "@typescript-eslint/eslint-plugin": "8.72.2",
-    "@typescript-eslint/parser": "8.72.2",
-    "eslint": "10.15.0",
-    "eslint-plugin-astro": "3.2.1",
-    "eslint-plugin-prettier": "5.5.7",
-    "neostandard": "0.14.1",
+    "oxlint": "1.96.0",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2"
   }

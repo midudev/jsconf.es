@@ -64,7 +64,7 @@ Ejemplo: `feat: add newsletter subscription component`
 - Utiliza nombres descriptivos en variables y funciones
 - Los componentes de Astro deben ir en PascalCase
 - Comenta tu código cuando solo sea necesario
-- Sigue las reglas de ESLint configuradas en el proyecto
+- Comprueba el código con `bun lint`
 
 #### CSS/TailwindCSS
 

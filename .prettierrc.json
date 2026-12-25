@@ -5,16 +5,24 @@
   "tabWidth": 2,
   "trailingComma": "es5",
   "useTabs": false,
-  "plugins": ["prettier-plugin-astro"],
   "overrides": [
     {
-      "files": [".*", "*.json", "*.md", "*.toml", "*.yml"],
+      "files": [
+        ".*",
+        "*.json",
+        "*.md",
+        "*.toml",
+        "*.yml"
+      ],
       "options": {
         "useTabs": false
       }
     },
     {
-      "files": ["*.md", "*.mdx"],
+      "files": [
+        "*.md",
+        "*.mdx"
+      ],
       "options": {
         "printWidth": 80
       }

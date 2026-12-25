@@ -1,0 +1,10 @@
+overrides:
+  '@vercel/routing-utils>path-to-regexp@6': 6.3.0
+  '@mapbox/node-pre-gyp>tar@7': 8.1.9
+  'source-map-js@>=1 <1.2.2': 1.2.4
+  'postcss-selector-parser@6': 6.1.6
+  'cross-spawn@7': 7.1.2
+  'minimatch@>=7 <11.0.10': 11.0.16
+  'css-what@>=6 <8.1.0': 8.1.0
+  'semver@>=7 <7.8.6': 7.8.6
+  'domutils@3': 4.1.2

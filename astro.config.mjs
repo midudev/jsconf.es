@@ -7,9 +7,15 @@ import react from '@astrojs/react'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://jsconf.es',
+  site: 'https://www.jsconf.es',
   output: 'server',
-  integrations: [sitemap({ changefreq: 'weekly' }), react()],
+  integrations: [sitemap({
+    filter: url => !/\/(certificado|gracias|404)\/?$/.test(url),
+    serialize(item) {
+      if (new URL(item.url).pathname !== '/') item.url = item.url.replace(/\/$/, '')
+      return item
+    },
+  }), react()],
   adapter: vercel(),
   vite: {
     plugins: [tailwindcss()],

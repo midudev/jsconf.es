@@ -11,17 +11,17 @@ interface Props {
 }
 const {
   title,
-  description = 'La conferencia de JavaScript más importante de España. Madrid, 14 de marzo de 2026 en La Nave. Charlas, workshops, speakers y comunidad.',
+  description = 'JSConf España volverá en 2027. Conoce la conferencia de JavaScript, repasa las charlas y talleres de Madrid y consulta las ediciones anteriores.',
   canonical,
-  ogImage = 'https://jsconf.es/og.jpg',
+  ogImage = 'https://www.jsconf.es/og.jpg',
   noindex = false,
 } = Astro.props
 
-const baseTitle = 'JSConf España 2026'
+const baseTitle = 'JSConf España'
 const pageTitle = title
   ? `${title} | ${baseTitle}`
-  : `${baseTitle} — Conferencia de JavaScript en Madrid (14 de marzo)`
-const pageUrl = canonical ?? Astro.url.href
+  : `${baseTitle} — Conferencia de JavaScript en España`
+const pageUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href
 ---
 
 <!doctype html>
@@ -74,56 +74,10 @@ const pageUrl = canonical ?? Astro.url.href
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "JSConf España 2026",
-        "startDate": "2026-03-14",
-        "endDate": "2026-03-14",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "location": {
-          "@type": "Place",
-          "name": "La Nave Madrid",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Calle Cifuentes, 5",
-            "addressLocality": "Madrid",
-            "postalCode": "28021",
-            "addressCountry": "ES"
-          }
-        },
-        "image": "https://jsconf.es/og.jpg",
-        "description": "Conferencia de JavaScript en Madrid (España) con charlas, workshops y comunidad.",
-        "keywords": [
-          "JSConf España",
-          "conferencia JavaScript",
-          "JavaScript Madrid",
-          "frontend",
-          "Node.js",
-          "TypeScript",
-          "React",
-          "Vue",
-          "Angular",
-          "rendimiento web",
-          "testing",
-          "talleres JavaScript",
-          "charlas JavaScript",
-          "comunidad JS",
-          "desarrolladores",
-          "La Nave Madrid",
-          "speakers JavaScript",
-          "sponsors tecnología"
-        ],
-        "organizer": {
-          "@type": "Organization",
-          "name": "JSConf España",
-          "url": "https://jsconf.es"
-        }
-      }
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'WebSite', name: 'JSConf España',
+      url: 'https://www.jsconf.es/', inLanguage: 'es',
+    })} />
     <TicketTailorPopup />
   </head>
   <body
